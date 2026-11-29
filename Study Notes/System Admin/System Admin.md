@@ -108,6 +108,7 @@ flowchart TD
 | `cp`                       | Copies files                                                                                                                                                       | `-r`: Copies directory, `-p`: Preserve timestamp, permissions                                                                                                                                                                                                                                         |
 | `rm`                       | Remove file                                                                                                                                                        | `-r`: Removed directory                                                                                                                                                                                                                                                                               |
 | `emptydir`                 | Removes all the contents of a directory                                                                                                                            |                                                                                                                                                                                                                                                                                                       |
+| `chmod`                    | Modify permission                                                                                                                                                  |                                                                                                                                                                                                                                                                                                       |
 
 - Linux creates *pseudo* numbered device files when we open terminals. More number of terminals, more of these device files. These files are stored in `/dev/pts` on Linux *(and in `/dev` directory in Mac)*
   <img src="resources/Img1.png" height=200 width=1000 />
@@ -173,3 +174,29 @@ flowchart TD
 ```
 
 
+- **Permission Classes** - these are basically type/class of users with different sets of permissions. Linux has *3* permission class or users type,
+  1. Owner - called User, represented by `u`
+  2. Group - group of multiple users, represented by `g`
+  3. Other - everyone except user and group, represented by `o`
+
+- **Permission Types** - these are type of permission on a entity that any of the *3* permission classes can have. These are *3* types,
+
+| Permission Type | File                | Directory                                                 |
+| --------------- | ------------------- | --------------------------------------------------------- |
+| Read (`r`)      | Viewing and copying | Listing content (`ls`)                                    |
+| Write (`w`)     | Modifying           | Create, delete and renaming files *(and sub directories)* |
+| Execute (`x`)   | Running             | Entering the directory (`cd`)                             |
+- Permissions are always in order **read, write, execute** and a `-` means the class lacks that permission.
+- The permissions for entity looks something like this, `drw-rw-r--`,
+  1. `d` type of entity *(directory in this case)*
+  2. `rw-` permission for **user/owner**. This owner has *read and write* permission and *not execute* permission
+  3. `rw-` permission for **group**. This owner has *read and write* permission and *not execute* permission
+  4. `r--` permission for other *(other that owner and group)*. Others have *only read* permission
+
+- `umask` - stands for user mask, this is the default permission for both files and directory. Usually it's `022` for root and `002` or normal users. Permission for a user (root or normal) are decided by subtracting this `umask` value from default file (`666`) and directory (`777`) permissions. So for example, for root, a new file will have `666-022` = `644` permission *i. e.* `rw-r--r--`
+
+## Set User ID & Set Group ID
+When set user ID is enabled, it let the user pick the permission of the owner. Same goes with set group ID, when this is enable, it lets the user picks the permission of the group. Whenever a `suid` or `sgid` is enabled for file or directory, the  `x` in permission class changes to `s`. Example, 
+if current permissions for a file is `rwx r-x r--` then running `chmod u+s <FILE_NAME>` will result in permission to modified to `rws r-x r--`. And now if we run `chmod g+s <FILE_NAME>` the permission gets modified to `rws r-s r--`
+
+### Problem with `suid` and `sgid` solves

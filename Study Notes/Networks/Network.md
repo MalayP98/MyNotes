@@ -351,7 +351,8 @@ A special Destination MAC address is used for CDP and LLDP
 
 Example, 
 
-`| Preamble | 01:00:0C:CC:CC:CC | Src MAC | 0x2000 | CDP Payload | FCS |`
-`| Preamble | 01:80:C2:00:00:0E | Src MAC | 0x88CC | LLDP Payload | FCS |`
+| Preamble | 01:00:0C:CC:CC:CC | Src MAC | 0x2000 | CDP Payload  | FCS |     |
+| -------- | ----------------- | ------- | ------ | ------------ | --- | --- |
+| Preamble | 01:80:C2:00:00:0E | Src MAC | 0x88CC | LLDP Payload | FCS | `   |
 
 Check this to see flow of packets [[Study Notes/Networks/resource/ChatGPT Responses/Response 1|Response 1]]
